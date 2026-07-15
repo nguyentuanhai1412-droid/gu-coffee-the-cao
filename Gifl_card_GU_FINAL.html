@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1c1c1c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GU Coffee — Thẻ Cào">
+<title>GU Coffee — Thẻ Cào May Mắn</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #D4A017;
+    --gold-light: #F5C842;
+    --gold-dark: #8A5A00;
+    --black: #0A0A0A;
+    --cream: #FFF8E7;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    background: #1c1c1c;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(212,160,23,0.08), transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(212,160,23,0.06), transparent 40%);
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 16px 60px;
+    gap: 28px;
+  }
+
+  .page-label {
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .print-sheet {
+    width: 380px;
+    max-width: 92vw;
+  }
+
+  .card {
+    width: 100%;
+    aspect-ratio: 1.55 / 1;
+    border-radius: 16px;
+    position: relative;
+    background: linear-gradient(155deg, #151515 0%, #0a0a0a 55%, #1a1408 100%);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.04) inset,
+      0 18px 40px rgba(0,0,0,0.55),
+      0 0 0 1px rgba(212,160,23,0.25);
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -20%;
+    width: 60%; height: 200%;
+    background: linear-gradient(
+      100deg,
+      transparent 30%,
+      rgba(245,200,66,0.08) 48%,
+      rgba(245,200,66,0.16) 50%,
+      rgba(245,200,66,0.08) 52%,
+      transparent 70%
+    );
+    transform: rotate(8deg);
+    pointer-events: none;
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px 0;
+    position: relative;
+    z-index: 3;
+  }
+
+  .card-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-logo svg { display:block; }
+
+  .card-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2.5px;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .card-brand span {
+    display: block;
+    font-family: 'Nunito', sans-serif;
+    font-size: 6.5px;
+    letter-spacing: 1.8px;
+    color: var(--gold-light);
+    font-weight: 700;
+    margin-top: 3px;
+  }
+
+  .card-id {
+    text-align: right;
+    color: #6b6b6b;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .card-id b {
+    display: block;
+    color: var(--gold-light);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    font-family: 'Bebas Neue', sans-serif;
+  }
+
+  .card-title {
+    text-align: center;
+    margin-top: 6px;
+    position: relative;
+    z-index: 3;
+  }
+
+  .card-title h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 3px;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+
+  .card-title p {
+    font-size: 9px;
+    color: #999;
+    letter-spacing: 2px;
+    margin-top: 3px;
+    text-transform: uppercase;
+  }
+
+  .scratch-wrap {
+    position: relative;
+    width: 78%;
+    margin: 10px auto 0;
+    border-radius: 10px;
+    overflow: hidden;
+    z-index: 3;
+  }
+
+  .scratch-result {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #FFFDF5, #FFF3D6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6px 8px;
+    border-radius: 10px;
+    z-index: 1;
+  }
+
+  .scratch-result .prize-icon { font-size: 32px; line-height: 1; }
+  .scratch-result .prize-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: var(--black);
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+    line-height: 1.15;
+  }
+  .scratch-result .prize-sub {
+    font-size: 10px;
+    color: #8a6d00;
+    letter-spacing: 1px;
+    margin-top: 4px;
+    font-weight: 700;
+  }
+  .scratch-result .prize-meta {
+    font-size: 8.5px;
+    color: #a08a3a;
+    letter-spacing: 0.5px;
+    margin-top: 6px;
+    font-weight: 700;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .scratch-canvas {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: 10px;
+    cursor: pointer;
+    touch-action: none;
+    z-index: 2;
+  }
+
+  .scratch-hint {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 4;
+    opacity: 1;
+    transition: opacity .4s;
+  }
+  .scratch-hint.hidden { opacity: 0; }
+  .scratch-hint .coin {
+    font-size: 20px;
+    animation: wiggle 1.4s ease-in-out infinite;
+  }
+  .scratch-hint .txt {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 11px;
+    color: #d8d8d8;
+    letter-spacing: 2px;
+    margin-top: 2px;
+  }
+  @keyframes wiggle {
+    0%,100% { transform: rotate(-12deg) translateX(-3px); }
+    50% { transform: rotate(12deg) translateX(3px); }
+  }
+
+  .card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px 12px;
+    position: relative;
+    z-index: 3;
+    margin-top: 8px;
+  }
+
+  .card-bottom .tagline {
+    font-size: 8px;
+    color: #777;
+    letter-spacing: 1px;
+  }
+
+  .card-bottom .valid {
+    font-size: 8px;
+    color: var(--gold-light);
+    letter-spacing: 0.5px;
+    text-align: right;
+  }
+
+  .controls {
+    width: 380px;
+    max-width: 92vw;
+    display: flex;
+    gap: 10px;
+  }
+  .btn {
+    flex: 1;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 0;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    color: var(--black);
+  }
+  .btn-secondary {
+    background: transparent;
+    border: 1px solid #444;
+    color: #ccc;
+  }
+
+  .legend {
+    width: 380px;
+    max-width: 92vw;
+    background: #141414;
+    border: 1px solid rgba(212,160,23,0.25);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .legend h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    color: var(--gold-light);
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+  }
+  .legend-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0;
+    border-bottom: 1px solid #2a2a2a;
+    font-size: 12px;
+  }
+  .legend-row:last-child { border-bottom: none; }
+  .legend-row .lbl { color: #ddd; display:flex; align-items:center; gap:8px; }
+  .legend-row .pct { color: #777; font-size: 11px; }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .page-label, .controls, .legend, .scratch-hint { display: none !important; }
+    .card { box-shadow: none; border: 1px solid #ccc; }
+  }
+</style>
+</head>
+<body>
+
+<p class="page-label">☕ GU COFFEE · THẺ CÀO MAY MẮN — XEM TRƯỚC &amp; IN</p>
+
+<div class="print-sheet">
+  <div class="card" id="card">
+    <div class="card-top">
+      <div class="card-logo">
+        <svg width="32" height="32" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="logoGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F8D568"/>
+              <stop offset="50%" stop-color="#D4A017"/>
+              <stop offset="100%" stop-color="#9E7300"/>
+            </linearGradient>
+          </defs>
+          <!-- khói -->
+          <path d="M40,16 Q46,9 41,2 Q48,8 44,16" fill="none" stroke="url(#logoGold)" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M48,15 Q55,7 49,0" fill="none" stroke="url(#logoGold)" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- chữ G dạng thân cốc bên trái -->
+          <path d="M46,30 Q40,24 31,24 Q19,24 19,40 L19,48 Q19,64 35,64 Q44,64 49,58 L49,46 L38,46"
+                fill="none" stroke="url(#logoGold)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- chữ U dạng thân cốc bên phải + quai -->
+          <path d="M50,26 L50,52 Q50,62 60,62 Q70,62 70,52 L70,26"
+                fill="none" stroke="url(#logoGold)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M70,33 Q80,33 80,42 Q80,51 70,51"
+                fill="none" stroke="url(#logoGold)" stroke-width="5" stroke-linecap="round"/>
+          <!-- đáy cốc / đế hình elip -->
+          <ellipse cx="47" cy="68" rx="22" ry="3.2" fill="url(#logoGold)"/>
+        </svg>
+        <div class="card-brand">GU COFFEE<span>FAST · FRESH · GOOD</span></div>
+      </div>
+      <div class="card-id">MÃ THẺ<b id="cardId">GU-00001</b></div>
+    </div>
+
+    <div class="card-title">
+      <h1>CÀO TRÚNG NGAY</h1>
+    </div>
+
+    <div class="scratch-wrap" id="scratchWrap" style="height: 110px; margin-top: 8px;">
+      <div class="scratch-result" id="result">
+        <div class="prize-icon">🍋</div>
+        <div class="prize-text">TẶNG 1 LY<br>CHANH MUỐI</div>
+        <div class="prize-sub">Đổi trong 7 ngày</div>
+        <div class="prize-meta" id="prizeMeta">Mã GU-00001 · 00:00:00</div>
+      </div>
+      <canvas class="scratch-canvas" id="scratchCanvas"></canvas>
+      <div class="scratch-hint" id="hint">
+        <div class="coin">🪙</div>
+        <div class="txt">CÀO ĐỂ XEM</div>
+      </div>
+    </div>
+
+    <div class="card-bottom" style="margin-top:6px;">
+      <div class="tagline">Cà phê mang đi chuẩn GU</div>
+      <div class="valid" id="liveDate"></div>
+    </div>
+  </div>
+</div>
+
+<div class="controls">
+  <button class="btn btn-secondary" onclick="resetCard()">↺ Cào lại (demo)</button>
+  <button class="btn btn-primary" onclick="newCard()">🎲 Thẻ mới</button>
+</div>
+
+<div class="legend">
+  <h3>✦ DANH MỤC GIẢI THƯỞNG ✦</h3>
+  <div class="legend-row"><span class="lbl">🏆 Tặng 1 ly Kem Muối (Best Seller)</span></div>
+  <div class="legend-row"><span class="lbl">☕ Tặng 1 ly Cà Phê Đen / Sữa</span></div>
+  <div class="legend-row"><span class="lbl">💰 Giảm 5.000đ ly kế tiếp</span></div>
+  <div class="legend-row"><span class="lbl">🍋 Tặng 1 ly Chanh Muối</span></div>
+  <div class="legend-row"><span class="lbl">🎟️ Giảm 10% hóa đơn</span></div>
+</div>
+
+<script>
+  // ===== Danh sách giải thưởng (đồng bộ với phần legend) =====
+  const PRIZES = [
+    { icon: '🏆', text: 'TẶNG 1 LY<br>KEM MUỐI', sub: 'Best Seller · Đổi trong 7 ngày', weight: 3 },
+    { icon: '☕', text: 'TẶNG 1 LY<br>CÀ PHÊ ĐEN', sub: 'Đổi trong 7 ngày', weight: 12 },
+    { icon: '💰', text: 'GIẢM 5.000Đ<br>LY KẾ TIẾP', sub: 'Áp dụng toàn menu', weight: 50 },
+    { icon: '🍋', text: 'TẶNG 1 LY<br>CHANH MUỐI', sub: 'Đổi trong 7 ngày', weight: 15 },
+    { icon: '🎟️', text: 'GIẢM 10%<br>HÓA ĐƠN', sub: 'Áp dụng toàn menu', weight: 20 }
+  ];
+
+  const canvas = document.getElementById('scratchCanvas');
+  const ctx = canvas.getContext('2d');
+  const wrap = document.getElementById('scratchWrap');
+  const resultEl = document.getElementById('result');
+  const hintEl = document.getElementById('hint');
+  const cardIdEl = document.getElementById('cardId');
+
+  let isDrawing = false;
+  let scratchedPercent = 0;
+  let revealed = false;
+  let checkTimer = null;
+
+  function sizeCanvas() {
+    const rect = wrap.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+    canvas.style.width = rect.width + 'px';
+    canvas.style.height = rect.height + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawScratchLayer(rect.width, rect.height);
+  }
+
+  function drawScratchLayer(w, h) {
+    // lớp phủ vàng-xám mô phỏng bề mặt cào
+    const grad = ctx.createLinearGradient(0, 0, w, h);
+    grad.addColorStop(0, '#cfcfcf');
+    grad.addColorStop(0.5, '#9a9a9a');
+    grad.addColorStop(1, '#bdbdbd');
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, w, h);
+
+    // vài đường vân nhẹ cho cảm giác "bạc cào"
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+    ctx.lineWidth = 1;
+    for (let i = 0; i < w; i += 6) {
+      ctx.beginPath();
+      ctx.moveTo(i, 0);
+      ctx.lineTo(i, h);
+      ctx.stroke();
+    }
+
+    // chữ gợi ý in trên lớp cào
+    ctx.fillStyle = 'rgba(60,60,60,0.55)';
+    ctx.font = '700 11px Nunito, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('CÀO ĐỂ XEM QUÀ TẶNG', w / 2, h / 2);
+  }
+
+  function getPos(e) {
+    const rect = canvas.getBoundingClientRect();
+    if (e.touches && e.touches.length) {
+      return { x: e.touches[0].clientX - rect.left, y: e.touches[0].clientY - rect.top };
+    }
+    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  }
+
+  function scratchAt(x, y) {
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.beginPath();
+    ctx.arc(x, y, 16, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function startScratch(e) {
+    if (revealed) return;
+    isDrawing = true;
+    hintEl.classList.add('hidden');
+    const p = getPos(e);
+    scratchAt(p.x, p.y);
+    scheduleCheck();
+    e.preventDefault();
+  }
+
+  function moveScratch(e) {
+    if (!isDrawing || revealed) return;
+    const p = getPos(e);
+    scratchAt(p.x, p.y);
+    scheduleCheck();
+    e.preventDefault();
+  }
+
+  function endScratch(e) {
+    isDrawing = false;
+  }
+
+  function scheduleCheck() {
+    if (checkTimer) return;
+    checkTimer = setTimeout(() => {
+      checkTimer = null;
+      checkRevealProgress();
+    }, 120);
+  }
+
+  function checkRevealProgress() {
+    const rect = wrap.getBoundingClientRect();
+    const w = Math.max(1, Math.round(rect.width));
+    const h = Math.max(1, Math.round(rect.height));
+    const dpr = window.devicePixelRatio || 1;
+    const data = ctx.getImageData(0, 0, Math.round(w * dpr), Math.round(h * dpr)).data;
+    let cleared = 0;
+    const total = data.length / 4;
+    // chỉ cần lấy mẫu mỗi 8 pixel để đỡ tốn hiệu năng
+    const step = 8;
+    let sampled = 0;
+    for (let i = 3; i < data.length; i += 4 * step) {
+      sampled++;
+      if (data[i] === 0) cleared++;
+    }
+    scratchedPercent = (cleared / sampled) * 100;
+    if (scratchedPercent > 55 && !revealed) {
+      revealAll();
+    }
+  }
+
+  function revealAll() {
+    revealed = true;
+    const rect = wrap.getBoundingClientRect();
+    ctx.clearRect(0, 0, rect.width, rect.height);
+    canvas.style.pointerEvents = 'none';
+  }
+
+  canvas.addEventListener('mousedown', startScratch);
+  canvas.addEventListener('mousemove', moveScratch);
+  window.addEventListener('mouseup', endScratch);
+  canvas.addEventListener('touchstart', startScratch, { passive: false });
+  canvas.addEventListener('touchmove', moveScratch, { passive: false });
+  canvas.addEventListener('touchend', endScratch);
+
+  let cardCounter = 1;
+
+  function nextCardId() {
+    cardCounter++;
+    return 'GU-' + String(cardCounter).padStart(5, '0');
+  }
+
+  function pickPrize() {
+    const totalWeight = PRIZES.reduce((s, p) => s + p.weight, 0);
+    let r = Math.random() * totalWeight;
+    for (const p of PRIZES) {
+      if (r < p.weight) return p;
+      r -= p.weight;
+    }
+    return PRIZES[PRIZES.length - 1];
+  }
+
+  function setPrize(prize) {
+    resultEl.innerHTML =
+      '<div class="prize-icon">' + prize.icon + '</div>' +
+      '<div class="prize-text">' + prize.text + '</div>' +
+      '<div class="prize-sub">' + prize.sub + '</div>' +
+      '<div class="prize-meta" id="prizeMeta">Mã ' + cardIdEl.textContent + ' · ' + formatTime(new Date()) + '</div>';
+  }
+
+  function resetCard() {
+    revealed = false;
+    scratchedPercent = 0;
+    canvas.style.pointerEvents = 'auto';
+    hintEl.classList.remove('hidden');
+    sizeCanvas();
+  }
+
+  // Live date display
+  const liveDateEl = document.getElementById('liveDate');
+  function formatTime(d) {
+    const pad = n => String(n).padStart(2,'0');
+    return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+  }
+  function formatDate(d) {
+    const pad = n => String(n).padStart(2,'0');
+    return pad(d.getDate()) + '/' + pad(d.getMonth()+1) + '/' + d.getFullYear();
+  }
+  function updateDate() {
+    const now = new Date();
+    liveDateEl.textContent = formatTime(now) + '  ' + formatDate(now);
+    // đồng bộ giờ thực vào khung kết quả nếu đang hiển thị
+    const metaEl = document.getElementById('prizeMeta');
+    if (metaEl) {
+      const idPart = metaEl.textContent.split('·')[0].trim();
+      metaEl.textContent = idPart + ' · ' + formatTime(now);
+    }
+  }
+  updateDate();
+  setInterval(updateDate, 1000);
+
+  // ===== BACKEND CONFIG =====
+  const PRIZE_API_URL = 'https://script.google.com/macros/s/AKfycbyUIUXQgkLsCg5_H5GSVtQduqA6TL3iLYdYyKgF8Z1GeIpCOq-GIxgD1hT-RY2Qu8i-JA/exec';
+
+  function fetchFromBackend(cardId) {
+    resultEl.innerHTML = '<div class="prize-icon">⏳</div><div class="prize-text">ĐANG TẢI...</div>';
+    var cbName = 'cb_' + Date.now();
+    var script = document.createElement('script');
+    script.src = PRIZE_API_URL + '?code=' + encodeURIComponent(cardId) + '&callback=' + cbName;
+    window[cbName] = function(data) {
+      try { document.body.removeChild(script); } catch(e) {}
+      delete window[cbName];
+      if (data.error) {
+        resultEl.innerHTML = '<div class="prize-icon">❌</div><div class="prize-text" style="font-size:13px">' + data.error + '</div>';
+        return;
+      }
+      setPrize({ icon: data.icon, text: data.text, sub: data.sub });
+      resetCard();
+      if (data.redeemed) {
+        setTimeout(function() { alert('⚠️ Mã ' + cardId + ' đã được đổi quà rồi!'); }, 500);
+      }
+    };
+    script.onerror = function() {
+      try { document.body.removeChild(script); } catch(e) {}
+      delete window[cbName];
+      resultEl.innerHTML = '<div class="prize-icon">📵</div><div class="prize-text" style="font-size:13px">Không kết nối được server</div>';
+    };
+    document.body.appendChild(script);
+  }
+
+  function newCard() {
+    var id = nextCardId();
+    cardIdEl.textContent = id;
+    fetchFromBackend(id);
+  }
+
+  window.addEventListener('resize', () => {
+    if (!revealed) sizeCanvas();
+  });
+
+  // khởi tạo lần đầu
+  sizeCanvas();
+</script>
+
+
+<div style="width:380px;max-width:92vw;margin:0 auto 20px;">
+  <button onclick="confirmRedeem()" style="width:100%;background:linear-gradient(135deg,#c0392b,#7b241c);color:#fff;border:none;border-radius:10px;padding:13px 0;font-family:Nunito,sans-serif;font-weight:800;font-size:13px;cursor:pointer;letter-spacing:0.5px;">
+    ✅ XÁC NHẬN ĐÃ ĐỔI QUÀ (Nhân viên)
+  </button>
+</div>
+<script>
+function confirmRedeem() {
+  var cardId = document.getElementById('cardId').textContent;
+  var key = prompt('Mật khẩu nhân viên để xác nhận đổi quà mã ' + cardId + ':');
+  if (!key) return;
+  var cbName = 'redeem_' + Date.now();
+  var script = document.createElement('script');
+  var url = 'https://script.google.com/macros/s/AKfycbyUIUXQgkLsCg5_H5GSVtQduqA6TL3iLYdYyKgF8Z1GeIpCOq-GIxgD1hT-RY2Qu8i-JA/exec?action=redeem&code=' + encodeURIComponent(cardId) + '&key=' + encodeURIComponent(key) + '&callback=' + cbName;
+  script.src = url;
+  window[cbName] = function(data) {
+    try { document.body.removeChild(script); } catch(e) {}
+    delete window[cbName];
+    if (data.error) { alert('❌ ' + data.error); }
+    else { alert('✅ Đã xác nhận đổi quà mã ' + cardId); }
+  };
+  document.body.appendChild(script);
+}
+</script>
+</body>
+</html>
